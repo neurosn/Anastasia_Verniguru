@@ -44,7 +44,7 @@
       if(!repo.permissions||!repo.permissions.push) throw new Error('У ключа нет права записи (Contents: Read and write)');
       v.token=await VE.encryptStr(key, t);
       var sha=null; try{ sha=(await VE.getFile('admin/vault.json', t)).sha; }catch(x){}
-      await VE.putFile('admin/vault.json', JSON.stringify(v,null,2)+'\n', sha, 'Редактор сайта: включено редактирование', t);
+      await VE.putFile('admin/vault.json', JSON.stringify(v,null,2)+'\n', sha, 'Редактор сайта: включено редактирование', t).catch(function(x){ if(x.status===403||x.status===404) throw new Error('У ключа нет права записи. На GitHub откройте ключ → Edit: Repository access — Only select repositories → Anastasia_Verniguru; Permissions → Contents → Read and write → Update. Затем снова нажмите «Включить».'); throw x; });
       try{ localStorage.setItem('ve-vault', JSON.stringify(v)); }catch(x){}
       f.reset(); m.className='msg ok'; m.textContent='Готово. Через 1–2 минуты редактор сможет входить на verniguru.ru/admin/';
     }catch(x){ m.className='msg err'; m.textContent=x.message; }
