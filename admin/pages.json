@@ -1,0 +1,7 @@
+[
+  {"path": "index.html", "title": "Главная"},
+  {"path": "anketa_nav/index.html", "title": "Анкеты — список"},
+  {"path": "anketa_nav/audit/index.html", "title": "Анкета после Аудита Чакр"},
+  {"path": "anketa_nav/rod_work/index.html", "title": "Анкета после работы с Родом"},
+  {"path": "anketa_nav/soul_tasks/index.html", "title": "Анкета: задачи Души"}
+]

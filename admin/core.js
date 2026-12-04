@@ -56,5 +56,8 @@
     return (await gh('/contents/' + encodeURI(path), { method: 'PUT', body: body }, tok)).content.sha;
   }
 
-  window.VE = { ROOT: ROOT, loadVault: loadVault, deriveKey: deriveKey, encryptStr: encryptStr, decryptStr: decryptStr, gh: gh, getFile: getFile, putFile: putFile, token: token };
+  async function deleteFile(path, sha, message, tok) {
+    return gh('/contents/' + encodeURI(path), { method: 'DELETE', body: { message: message, sha: sha, branch: BRANCH } }, tok);
+  }
+  window.VE = { deleteFile: deleteFile, ROOT: ROOT, loadVault: loadVault, deriveKey: deriveKey, encryptStr: encryptStr, decryptStr: decryptStr, gh: gh, getFile: getFile, putFile: putFile, token: token };
 })();
