@@ -3,5 +3,8 @@
   "salt": "WUsfsKus54QVGuNXBO9h5A==",
   "iter": 600000,
   "verifier": "b2c53314d4b0d9fde4f4301c9a9b946c5af6b4b9acd9055027f248b4c3ff2dff",
-  "token": null
+  "token": {
+    "iv": "rregiMgHqCF9WL4e",
+    "ct": "pJHloPAkRwFkMWVjFBEYe0qG9ksZR/ETPxhdCTRxlw4CvdSK2xpeNpO+fz4E7Q40LE/ZhQ/JKfI9fcI+79d/EU3WbAt3qZj+l7cZn2Oe2xq/J+AffwdYpemr2vd1gjPgaHWhUYuhqTxOXNZ7Sg=="
+  }
 }
