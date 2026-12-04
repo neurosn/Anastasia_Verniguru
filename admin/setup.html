@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Включение редактирования (для администратора)</title>
+<link rel="icon" href="../images/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<style>.card{max-width:560px}</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="card" id="form" autocomplete="off">
+    <div class="ornament">✦</div>
+    <h1>Включение редактирования</h1>
+    <p class="sub">Только для администратора, делается один раз. Редактор GitHub не увидит.</p>
+    <ol>
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа на GitHub</a> под аккаунтом <b>neurosn</b>.</li>
+      <li>Repository access → Only select repositories → <b>Anastasia_Verniguru</b>.</li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b>. Срок — по желанию.</li>
+      <li>Generate token → скопируйте ключ <code>github_pat_…</code> и вставьте ниже вместе с логином и паролем редактора.</li>
+    </ol>
+    <label>Логин редактора<input id="login" required></label>
+    <label>Пароль редактора<input id="pass" type="password" required></label>
+    <label>Ключ GitHub<input id="tok" type="password" placeholder="github_pat_..." required></label>
+    <button class="btn" id="btn" type="submit">Включить</button>
+    <div class="msg" id="msg"></div>
+  </form>
+</main>
+<script src="core.js"></script>
+<script>
+(function(){
+  var f=document.getElementById('form'), m=document.getElementById('msg'), b=document.getElementById('btn');
+  f.onsubmit=async function(e){
+    e.preventDefault(); b.disabled=true; m.className='msg'; m.textContent='Проверяю…';
+    try{
+      var v=await VE.loadVault();
+      var key=await VE.deriveKey(v, document.getElementById('login').value.trim().toLowerCase(), document.getElementById('pass').value);
+      if(!key) throw new Error('Неверный логин или пароль редактора');
+      var t=document.getElementById('tok').value.trim();
+      var repo=await VE.gh('', null, t).catch(function(){ throw new Error('Ключ не подходит — проверьте, что он скопирован целиком'); });
+      if(!repo.permissions||!repo.permissions.push) throw new Error('У ключа нет права записи (Contents: Read and write)');
+      v.token=await VE.encryptStr(key, t);
+      var sha=null; try{ sha=(await VE.getFile('admin/vault.json', t)).sha; }catch(x){}
+      await VE.putFile('admin/vault.json', JSON.stringify(v,null,2)+'\n', sha, 'Редактор сайта: включено редактирование', t);
+      try{ localStorage.setItem('ve-vault', JSON.stringify(v)); }catch(x){}
+      f.reset(); m.className='msg ok'; m.textContent='Готово. Через 1–2 минуты редактор сможет входить на verniguru.ru/admin/';
+    }catch(x){ m.className='msg err'; m.textContent=x.message; }
+    finally{ b.disabled=false; }
+  };
+})();
+</script>
+</body>
+</html>

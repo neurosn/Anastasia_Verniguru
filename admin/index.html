@@ -1,105 +1,48 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Кабинет редактора — Анастасия Вернигуру</title>
+<title>Вход для редактирования — Анастасия Вернигуру</title>
 <link rel="icon" href="../images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
-<script>try{var t=localStorage.getItem('ve-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<script>try{if(localStorage.getItem('verniguru-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
-
-<button class="theme-btn" id="themeBtn" title="Светлая / тёмная тема" aria-label="Сменить тему">
-  <svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.5"/><g stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
-  <svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-</button>
-
-<!-- ============ ВХОД ============ -->
-<section class="screen" id="scrLogin">
-  <div class="login-wrap">
-    <div class="login-hero"><img src="img/hero.jpg" alt=""></div>
-    <form class="card login-card" id="loginForm" autocomplete="on">
-      <h1 class="h"><img class="h-ico" src="img/lock.png" alt="">Кабинет редактора</h1>
-      <p class="muted">Вход для изменения цен, описаний и других текстов на сайте verniguru.ru</p>
-      <label>Логин<input name="login" id="inLogin" autocomplete="username" required></label>
-      <label>Пароль
-        <span class="pw"><input name="password" id="inPass" type="password" autocomplete="current-password" required>
-        <button type="button" class="pw-eye" id="pwEye" aria-label="Показать пароль">👁</button></span>
-      </label>
-      <button class="btn btn-main" id="loginBtn" type="submit">Войти</button>
-      <div class="msg" id="loginMsg"></div>
-    </form>
-  </div>
-</section>
-
-<!-- ============ ПОДКЛЮЧЕНИЕ GITHUB (один раз) ============ -->
-<section class="screen hidden" id="scrToken">
-  <div class="card narrow">
-    <h1 class="h"><img class="h-ico" src="img/key.png" alt="">Подключение к сайту</h1>
-    <p>Это делается <b>один раз</b>. Кабинету нужен ключ доступа GitHub, чтобы сохранять изменения в файлы сайта. Ключ хранится только в зашифрованном виде — расшифровать его можно лишь вашим логином и паролем.</p>
-    <ol class="steps">
-      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа на GitHub</a> (войдите в аккаунт <b>neurosn</b>).</li>
-      <li><b>Token name</b> — например «Кабинет редактора». <b>Expiration</b> — выберите срок (можно «No expiration» или 1 год).</li>
-      <li><b>Repository access</b> → <i>Only select repositories</i> → выберите <b>Anastasia_Verniguru</b>.</li>
-      <li><b>Permissions → Repository permissions → Contents</b> → <b>Read and write</b>.</li>
-      <li>Нажмите <b>Generate token</b>, скопируйте ключ (начинается с <code>github_pat_</code>) и вставьте ниже.</li>
-    </ol>
-    <label>Ключ GitHub<input id="inToken" type="password" placeholder="github_pat_..." autocomplete="off"></label>
-    <div class="row">
-      <button class="btn btn-main" id="tokenBtn">Подключить</button>
-      <button class="btn btn-ghost" id="tokenCancel">Выйти</button>
-    </div>
-    <div class="msg" id="tokenMsg"></div>
-  </div>
-</section>
-
-<!-- ============ РЕДАКТОР ============ -->
-<section class="screen hidden" id="scrEditor">
-  <header class="topbar">
-    <h1 class="h h-small"><img class="h-ico" src="img/pencil.png" alt="">Редактор сайта</h1>
-    <label class="page-pick"><span>Страница</span><select id="pageSel"></select></label>
-    <div class="spacer"></div>
-    <span class="status" id="status"></span>
-    <button class="btn btn-ghost" id="undoBtn" disabled>Отменить всё</button>
-    <button class="btn btn-main" id="saveBtn" disabled>Сохранить на сайт</button>
-    <button class="btn btn-ghost" id="logoutBtn">Выйти</button>
-  </header>
-  <div class="work">
-    <div class="frame-wrap">
-      <div class="hint">Нажмите на любой текст или цену и исправьте прямо на странице. Скрытые блоки (например, окно «Обо мне») — во вкладке «Все тексты».</div>
-      <iframe id="frame" title="Страница сайта"></iframe>
-    </div>
-    <aside class="side">
-      <div class="tabs">
-        <button class="tab on" data-tab="sel">Выбранное</button>
-        <button class="tab" data-tab="all">Все тексты</button>
-        <button class="tab" data-tab="hist">История</button>
-      </div>
-      <div class="pane" id="paneSel">
-        <p class="muted" id="selEmpty">Выберите текст на странице слева.</p>
-        <div id="selBox" class="hidden">
-          <label>Текст<textarea id="selText" rows="5"></textarea></label>
-          <label id="selHrefWrap" class="hidden">Ссылка (куда ведёт)<input id="selHref" placeholder="https://..."></label>
-          <button class="btn btn-ghost small" id="selReset">Вернуть как было</button>
-        </div>
-      </div>
-      <div class="pane hidden" id="paneAll">
-        <input id="search" placeholder="Поиск: например, «Аудит» или «₽»">
-        <div id="list"></div>
-      </div>
-      <div class="pane hidden" id="paneHist">
-        <p class="muted">Последние сохранения. Любое можно откатить на GitHub.</p>
-        <div id="hist"></div>
-      </div>
-    </aside>
-  </div>
-</section>
-
-<div class="toast" id="toast"></div>
-<script src="admin.js"></script>
+<main class="wrap">
+  <form class="card" id="form" autocomplete="on">
+    <div class="ornament">✦</div>
+    <h1>Вход для редактирования</h1>
+    <p class="sub">После входа откроется сайт — тексты и цены можно будет менять прямо на страницах</p>
+    <label>Логин<input id="login" autocomplete="username" required></label>
+    <label>Пароль<input id="pass" type="password" autocomplete="current-password" required></label>
+    <button class="btn" id="btn" type="submit">Войти</button>
+    <div class="msg" id="msg"></div>
+    <a class="back" href="../">← На сайт</a>
+  </form>
+</main>
+<script src="core.js"></script>
+<script>
+(function(){
+  var f=document.getElementById('form'), m=document.getElementById('msg'), b=document.getElementById('btn');
+  if (VE.token()) location.replace('../');
+  f.onsubmit=async function(e){
+    e.preventDefault(); b.disabled=true; m.className='msg'; m.textContent='Проверяю…';
+    try{
+      var v=await VE.loadVault(); if(!v) throw new Error('Не удалось открыть настройки. Попробуйте позже.');
+      var key=await VE.deriveKey(v, document.getElementById('login').value.trim().toLowerCase(), document.getElementById('pass').value);
+      if(!key){ m.className='msg err'; m.textContent='Неверный логин или пароль'; return; }
+      if(!v.token){ m.className='msg err'; m.textContent='Редактирование ещё не включено администратором сайта.'; return; }
+      var t=await VE.decryptStr(key, v.token);
+      sessionStorage.setItem('ve-tok', t);
+      m.textContent='Открываю сайт…';
+      location.href='../';
+    }catch(x){ m.className='msg err'; m.textContent=x.message; }
+    finally{ b.disabled=false; }
+  };
+})();
+</script>
 </body>
 </html>
