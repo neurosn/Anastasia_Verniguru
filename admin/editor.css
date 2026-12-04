@@ -1,5 +1,5 @@
 /* Панель и подсветка режима редактирования — в стиле сайта */
-#ve-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 20px);
+#ve-bar{display:flex;flex-direction:column;align-items:center;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 20px);
   font-family:Raleway,'Open Sans',system-ui,sans-serif;font-size:14px;line-height:1.4;color:var(--text-dark,#2c2420)}
 #ve-bar .ve-row,#ve-bar .ve-link,#ve-bar .ve-tip{background:var(--card-bg,#fff);border:1px solid var(--gold,#c9a84c);box-shadow:0 10px 34px rgba(120,90,40,.22);border-radius:50px}
 #ve-bar .ve-row{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 18px;flex-wrap:wrap;justify-content:center}
@@ -27,3 +27,4 @@
 .ve-mode [data-ve]:focus,.ve-mode [data-vm]:focus{outline:2px solid var(--gold,#c9a84c);background-color:rgba(201,168,76,.10)}
 .ve-mode body{padding-bottom:90px}
 @media (max-width:640px){#ve-bar{bottom:8px}#ve-bar .ve-row{border-radius:22px;padding:8px 10px}#ve-bar .ve-title{display:none}}
+#ve-bar .ve-tip{order:-1}#ve-bar .ve-link{order:0}
