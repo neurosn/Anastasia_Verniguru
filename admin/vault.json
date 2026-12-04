@@ -1,0 +1,7 @@
+{
+  "login": "anastasia",
+  "salt": "WUsfsKus54QVGuNXBO9h5A==",
+  "iter": 600000,
+  "verifier": "b2c53314d4b0d9fde4f4301c9a9b946c5af6b4b9acd9055027f248b4c3ff2dff",
+  "token": null
+}
